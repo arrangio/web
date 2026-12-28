@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>arrangio — пространственная оптимизация и расстановка объектов</title>
+  <link rel="icon" href="assets/arrangio-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body data-title-key="title.index">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html" aria-label="arrangio">
+        <img class="brand-logo" src="assets/arrangio-logo.svg" alt="arrangio">
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigation">
+          <a class="nav-link active" href="index.html" data-i18n="nav.overview">Обзор</a>
+          <a class="nav-link" href="playground.html" data-i18n="nav.playground">Playground</a>
+          <a class="nav-link" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+        </nav>
+        <div class="seg-group" role="group" aria-label="Language">
+          <button class="seg-btn active" type="button" data-lang-btn="ru">RU</button>
+          <button class="seg-btn" type="button" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-intro">
+          <div class="meta-row">
+            <span class="meta-pill">pre-alpha</span>
+            <span>Go 1.26.3+</span>
+            <span>·</span>
+            <span>Apache-2.0</span>
+          </div>
+          <h1 data-i18n="hero.title">Пространственная оптимизация и расстановка объектов</h1>
+          <p class="hero-lead" data-i18n="hero.desc">
+            Описываете объекты, пространство и правила — arrangio ищет раскладку без пересечений
+            на плоскости, в объёме или по готовым местам за миллисекунды.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="playground.html" data-i18n="hero.cta">Открыть Playground</a>
+            <a class="btn" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+            <div class="install-cmd">
+              <span id="install-text">go get github.com/arrangio/core</span>
+              <button class="copy-btn" type="button" id="copy-install-btn" data-i18n="hero.copy">Копировать</button>
+            </div>
+          </div>
+          <p class="status-note" data-i18n="hero.status">
+            Пока pre-alpha — стабильной версии нет, возможны breaking changes.
+          </p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="demo-pane">
+            <div class="demo-bar">
+              <span class="demo-title" data-i18n="hero.demoTitle">Демонстрация</span>
+              <div class="demo-bar-right">
+                <span class="demo-meta" id="hero-step-label">Шаг 1 из 4</span>
+                <div class="seg-group" role="group" aria-label="View mode">
+                  <button class="seg-btn active" type="button" data-hero-mode="3d">3D</button>
+                  <button class="seg-btn" type="button" data-hero-mode="2d">2D</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-well" id="hero-viewport">
+              <span class="vp-hint" data-i18n="hero.hint">Мышь — вращение 3D</span>
+            </div>
+            <div class="instrument-bar">
+              <span class="hero-step-caption" id="hero-step-caption">Объекты разной высоты размещаются в границах без наложений</span>
+              <div class="step-controls" role="group" aria-label="Demo steps">
+                <button class="step-btn active" type="button" data-step="0">1</button>
+                <button class="step-btn" type="button" data-step="1">2</button>
+                <button class="step-btn" type="button" data-step="2">3</button>
+                <button class="step-btn" type="button" data-step="3">4</button>
+                <button class="step-btn step-btn-play" type="button" id="hero-toggle-play">Пауза</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-pane">
+            <div class="demo-bar">
+              <span class="demo-title mono">scene.yaml</span>
+              <span class="demo-meta" id="hero-yaml-badge">Без пересечений</span>
+            </div>
+            <pre class="code-body" id="hero-yaml-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-i18n="feat.title">Возможности</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                <path d="M12 12l8-4.5"/>
+                <path d="M12 12v9"/>
+                <path d="M12 12L4 7.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.1.t">2D, 3D и готовые слоты</h3>
+            <p data-i18n="feat.1.d">Свободная раскладка на плоскости, в 3D-объёме, по фиксированным местам или их комбинация — с боксами, воксельными формами и поворотами.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="14" y2="7"/>
+                <circle cx="17" cy="7" r="2.2"/>
+                <line x1="4" y1="12" x2="8" y2="12"/>
+                <circle cx="11" cy="12" r="2.2"/>
+                <line x1="14" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="17" x2="16" y2="17"/>
+                <circle cx="18.5" cy="17" r="2.2"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.2.t">Готовые правила для типовых задач</h3>
+            <p data-i18n="feat.2.d">Запрет пересечений, зазоры, границы и запретные зоны, направление фасада, расстояния между парами и лимиты по зонам.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 3 3 8 12 13 21 8 12 3"/>
+                <polyline points="3 12.5 12 17.5 21 12.5"/>
+                <polyline points="3 17 12 22 21 17"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.3.t">Жёсткие и мягкие ограничения</h3>
+            <p><span data-i18n="feat.3.d">Любое правило можно сделать обязательным (</span><code>Hard</code><span data-i18n="feat.3.d2">) или желательным (</span><code>Soft</code><span data-i18n="feat.3.d3">) с нужным весом, чтобы находить компромиссы в реальных задачах.</span></p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 8 3.5 12 8 16"/>
+                <polyline points="16 8 20.5 12 16 16"/>
+                <line x1="14" y1="5" x2="10" y2="19"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.4.t">Свои правила на Go</h3>
+            <p><span data-i18n="feat.4.d">Не хватает встроенного набора — опишите своё правило одним методом</span> <code>Evaluate</code> <span data-i18n="feat.4.d2">и подключите наравне с остальными.</span></p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.5.t">Отклик за миллисекунды</h3>
+            <p data-i18n="feat.5.d">Типовые сцены решаются за десятки миллисекунд — подходит и для бэкенда, и для интерактивных редакторов с пересчётом на лету.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="feat.6.t">Go-библиотека и WebAssembly</h3>
+            <p data-i18n="feat.6.d">Подключается напрямую в Go-проекты или собирается в WebAssembly для работы в браузере, как в Playground.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>arrangio · Apache-2.0</span>
+      <div class="footer-links">
+        <a href="playground.html" data-i18n="nav.playground">Playground</a>
+        <a href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+        <a href="https://pkg.go.dev/github.com/arrangio/core" target="_blank" rel="noreferrer">pkg.go.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js?v=2"></script>
+  <script src="viewport3d.js?v=2"></script>
+  <script src="hero-demo.js?v=2"></script>
+  <script>
+    (() => {
+      const copyBtn = document.getElementById("copy-install-btn");
+      const installText = document.getElementById("install-text");
+      if (copyBtn && installText) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(installText.textContent.trim());
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = window.arrangioI18n.t("hero.copied");
+            setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+          } catch (_) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
