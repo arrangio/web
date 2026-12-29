@@ -382,6 +382,7 @@ textarea,
   background: #fafafa;
   cursor: grab;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .canvas-well:active {
@@ -558,6 +559,7 @@ textarea,
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
   padding: 20px 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -615,6 +617,10 @@ textarea,
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.custom-rule-box > * {
+  min-width: 0;
 }
 
 .custom-rule-copy h3 {
@@ -682,6 +688,7 @@ textarea,
 .chart-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 20px 22px 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1197,6 +1204,7 @@ textarea,
   background: #fafafa;
   overflow: hidden;
   cursor: grab;
+  touch-action: none;
 }
 
 .pg-canvas-well:active {
@@ -1255,13 +1263,13 @@ textarea,
 
 @media (max-width: 960px) {
   .bench-charts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 900px) {
   .demo-frame {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .demo-pane {
@@ -1271,7 +1279,7 @@ textarea,
 
   .pillar-grid,
   .custom-rule-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
@@ -1285,15 +1293,22 @@ textarea,
   }
 
   .pg-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-view-pane {
+    order: -1;
   }
 
   .pg-editor-wrap {
-    min-height: 320px;
+    min-height: 280px;
+    height: 340px;
   }
 
   .pg-canvas-well {
-    min-height: 360px;
+    min-height: 300px;
+    height: 48vh;
+    max-height: 440px;
   }
 }
 
@@ -1302,8 +1317,50 @@ textarea,
     padding: 0 16px;
   }
 
+  .navbar {
+    height: 52px;
+  }
+
+  .navbar-inner {
+    gap: 8px;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .seg-btn {
+    padding: 4px 7px;
+    font-size: 11.5px;
+  }
+
   .hero {
     padding: 32px 0 28px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .install-cmd {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+
+  #install-text {
+    overflow-x: auto;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
   }
 
   .brand-logo {
@@ -1315,7 +1372,141 @@ textarea,
     font-size: 12.5px;
   }
 
+  .section {
+    padding: 34px 0;
+  }
+
+  .pillar-card,
+  .custom-rule-box {
+    padding: 16px;
+  }
+
+  .snippet {
+    padding: 10px 12px;
+    font-size: 11.5px;
+  }
+
   .canvas-well {
-    height: 260px;
+    height: 240px;
+  }
+
+  .instrument-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .step-controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .step-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bench-table th,
+  .bench-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .bench-table th {
+    font-size: 11.5px;
+  }
+
+  .pg-preset-bar {
+    padding: 8px 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pg-preset-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .pg-main {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .pg-input {
+    font-size: 16px;
+    width: 68px;
+  }
+
+  .pg-status-text {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .chart-card {
+    padding: 16px 14px 14px;
+  }
+
+  .chart-grid-lines > span,
+  .chart-axis > span {
+    display: none;
+  }
+
+  .chart-grid-lines,
+  .chart-axis {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .chart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 5px;
+    column-gap: 8px;
+  }
+
+  .chart-n {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .chart-metric {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .chart-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .brand-logo {
+    height: 26px;
+  }
+
+  .nav-link {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  [data-i18n="pg.shortcut"],
+  [data-i18n="pg.controlsHint"] {
+    display: none;
   }
 }

@@ -184,6 +184,7 @@
 
   const vp = window.createViewport3D(container, {
     onModeChange: syncModeButtons,
+    allowPageScroll: true,
   });
 
   modeBtns.forEach((btn) => {

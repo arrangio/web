@@ -767,7 +767,30 @@
       return best ? { entity: best, sx, sy } : null;
     }
 
-    // Pointer interaction.
+    // pointer and touch interaction
+    function applyOrbit(dx, dy) {
+      cam.yaw -= dx * 0.008;
+      cam.pitch = Math.max(0.12, Math.min(1.564, cam.pitch + dy * 0.007));
+      if (viewMode === "2d" && Math.hypot(dx, dy) > 1.5) {
+        viewMode = "3d";
+        if (opts.onModeChange) opts.onModeChange("3d");
+      }
+    }
+
+    function applyPan(dx, dy) {
+      const panScale = cam.dist * 0.0014;
+      const rightX = Math.cos(cam.yaw);
+      const rightZ = -Math.sin(cam.yaw);
+      const fwdX = -Math.sin(cam.yaw);
+      const fwdZ = -Math.cos(cam.yaw);
+      cam.target[0] -= (dx * rightX - dy * fwdX) * panScale;
+      cam.target[2] -= (dx * rightZ - dy * fwdZ) * panScale;
+    }
+
+    function applyZoom(factor) {
+      cam.dist = Math.max(baseFitDist * 0.22, Math.min(baseFitDist * 3.5, cam.dist * factor));
+    }
+
     glCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
     glCanvas.addEventListener("mousedown", (e) => {
@@ -786,20 +809,9 @@
         const dy = e.clientY - lastPtr.y;
         lastPtr = { x: e.clientX, y: e.clientY };
         if (dragMode === "orbit") {
-          cam.yaw -= dx * 0.008;
-          cam.pitch = Math.max(0.12, Math.min(1.564, cam.pitch + dy * 0.007));
-          if (viewMode === "2d" && Math.hypot(dx, dy) > 1.5) {
-            viewMode = "3d";
-            if (opts.onModeChange) opts.onModeChange("3d");
-          }
+          applyOrbit(dx, dy);
         } else if (dragMode === "pan") {
-          const panScale = cam.dist * 0.0014;
-          const rightX = Math.cos(cam.yaw);
-          const rightZ = -Math.sin(cam.yaw);
-          const fwdX = -Math.sin(cam.yaw);
-          const fwdZ = -Math.cos(cam.yaw);
-          cam.target[0] -= (dx * rightX - dy * fwdX) * panScale;
-          cam.target[2] -= (dx * rightZ - dy * fwdZ) * panScale;
+          applyPan(dx, dy);
         }
         render();
         return;
@@ -838,12 +850,150 @@
         e.preventDefault();
         camAnim = null;
         const factor = e.deltaY < 0 ? 0.9 : 1.11;
-        cam.dist = Math.max(baseFitDist * 0.22, Math.min(baseFitDist * 3.5, cam.dist * factor));
+        applyZoom(factor);
         render();
       },
       { passive: false }
     );
 
+    let touchState = null;
+
+    glCanvas.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          camAnim = null;
+          touchState = {
+            count: 1,
+            mode: opts.allowPageScroll ? "pending" : "orbit",
+            x: t.clientX,
+            y: t.clientY,
+            startX: t.clientX,
+            startY: t.clientY,
+            startTime: performance.now(),
+            moved: false,
+          };
+          if (!opts.allowPageScroll) {
+            e.preventDefault();
+          }
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          camAnim = null;
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          touchState = {
+            count: 2,
+            mx: (t0.clientX + t1.clientX) * 0.5,
+            my: (t0.clientY + t1.clientY) * 0.5,
+            dist: Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY),
+            moved: true,
+          };
+        }
+      },
+      { passive: false }
+    );
+
+    glCanvas.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!touchState) return;
+        if (e.touches.length === 1 && touchState.count === 1) {
+          const t = e.touches[0];
+          const dx = t.clientX - touchState.x;
+          const dy = t.clientY - touchState.y;
+          const totalX = t.clientX - touchState.startX;
+          const totalY = t.clientY - touchState.startY;
+          const total = Math.hypot(totalX, totalY);
+          touchState.x = t.clientX;
+          touchState.y = t.clientY;
+          if (total > 6) {
+            touchState.moved = true;
+          }
+          if (touchState.mode === "pending" && total > 5) {
+            touchState.mode = Math.abs(totalX) >= Math.abs(totalY) ? "orbit" : "scroll";
+          }
+          if (touchState.mode === "scroll") {
+            return;
+          }
+          if (touchState.mode === "orbit") {
+            e.preventDefault();
+            applyOrbit(dx, dy);
+            render();
+          }
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          const mx = (t0.clientX + t1.clientX) * 0.5;
+          const my = (t0.clientY + t1.clientY) * 0.5;
+          const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+          if (touchState.count === 2) {
+            applyPan(mx - touchState.mx, my - touchState.my);
+            if (touchState.dist > 1 && dist > 1) {
+              applyZoom(touchState.dist / dist);
+            }
+            render();
+          }
+          touchState = {
+            count: 2,
+            mx,
+            my,
+            dist,
+            moved: true,
+          };
+        }
+      },
+      { passive: false }
+    );
+
+    glCanvas.addEventListener("touchend", (e) => {
+      if (!touchState) return;
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        touchState = {
+          count: 1,
+          mode: opts.allowPageScroll ? "pending" : "orbit",
+          x: t.clientX,
+          y: t.clientY,
+          startX: t.clientX,
+          startY: t.clientY,
+          startTime: performance.now(),
+          moved: true,
+        };
+        return;
+      }
+      if (e.touches.length === 0) {
+        if (
+          touchState.count === 1 &&
+          !touchState.moved &&
+          performance.now() - touchState.startTime < 300 &&
+          opts.onHover
+        ) {
+          const picked = pickEntity(touchState.startX, touchState.startY);
+          const nextId = picked ? picked.entity.id : null;
+          if (nextId !== hoveredId) {
+            hoveredId = nextId;
+            render();
+          }
+          if (picked) {
+            opts.onHover(picked.entity, picked.sx, picked.sy);
+          } else {
+            opts.onHover(null, 0, 0);
+          }
+        }
+        touchState = null;
+      }
+    });
+
+    glCanvas.addEventListener("touchcancel", () => {
+      touchState = null;
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(container);
+    }
     window.addEventListener("resize", resize);
     resize();
 
