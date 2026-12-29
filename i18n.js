@@ -106,12 +106,6 @@
       "preset.classroom": "Рассадка в классе",
       "preset.datacenter": "ЦОД и стойки",
       "preset.warehouse": "Склад",
-      "preset.pack_3d": "Обход препятствия",
-      "preset.slots_3d": "Двухъярусные слоты",
-      "preset.slots_floor": "Слоты на плоскости",
-      "preset.zone_load": "Балансировка зон",
-      "preset.separation_pack": "Отступы и выравнивание",
-      "preset.graph_3d": "Топология кластера",
     },
     en: {
       "title.index": "arrangio — spatial layout optimization library",
@@ -219,12 +213,6 @@
       "preset.classroom": "Classroom seating",
       "preset.datacenter": "Datacenter racks",
       "preset.warehouse": "Warehouse floor",
-      "preset.pack_3d": "Obstacle avoidance",
-      "preset.slots_3d": "Two-tier slots",
-      "preset.slots_floor": "Floor slots",
-      "preset.zone_load": "Zone load balancing",
-      "preset.separation_pack": "Clearances & alignment",
-      "preset.graph_3d": "Cluster topology",
     },
   };
 
