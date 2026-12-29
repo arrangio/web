@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>arrangio — пространственная оптимизация и расстановка объектов</title>
+  <title>arrangio</title>
   <link rel="icon" href="assets/arrangio-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body data-title-key="title.index">
   <header class="navbar">
@@ -15,9 +15,9 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Navigation">
-          <a class="nav-link active" href="index.html" data-i18n="nav.overview">Обзор</a>
-          <a class="nav-link" href="playground.html" data-i18n="nav.playground">Playground</a>
-          <a class="nav-link" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+          <a class="nav-link active" href="index.html" data-i18n="nav.overview"></a>
+          <a class="nav-link" href="playground.html" data-i18n="nav.playground"></a>
+          <a class="nav-link" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github"></a>
         </nav>
         <div class="seg-group" role="group" aria-label="Language">
           <button class="seg-btn active" type="button" data-lang-btn="ru">RU</button>
@@ -33,51 +33,42 @@
         <div class="hero-intro">
           <div class="meta-row">
             <span class="meta-pill">pre-alpha</span>
-            <span>Go 1.26.3+</span>
+            <span>Go 1.26+</span>
             <span>·</span>
             <span>Apache-2.0</span>
           </div>
-          <h1 data-i18n="hero.title">Пространственная оптимизация и расстановка объектов</h1>
-          <p class="hero-lead" data-i18n="hero.desc">
-            Описываете объекты, пространство и правила — arrangio ищет раскладку без пересечений
-            на плоскости, в объёме или по готовым местам за миллисекунды.
-          </p>
+          <h1 data-i18n="hero.title"></h1>
+          <p class="hero-lead" data-i18n="hero.desc"></p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="playground.html" data-i18n="hero.cta">Открыть Playground</a>
-            <a class="btn" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+            <a class="btn btn-primary" href="playground.html" data-i18n="hero.cta"></a>
+            <a class="btn" href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github"></a>
             <div class="install-cmd">
               <span id="install-text">go get github.com/arrangio/core</span>
-              <button class="copy-btn" type="button" id="copy-install-btn" data-i18n="hero.copy">Копировать</button>
+              <button class="copy-btn" type="button" id="copy-install-btn" data-i18n="hero.copy"></button>
             </div>
           </div>
-          <p class="status-note" data-i18n="hero.status">
-            Пока pre-alpha — стабильной версии нет, возможны breaking changes.
-          </p>
         </div>
 
         <div class="demo-frame">
           <div class="demo-pane">
             <div class="demo-bar">
-              <span class="demo-title" data-i18n="hero.demoTitle">Демонстрация</span>
-              <div class="demo-bar-right">
-                <span class="demo-meta" id="hero-step-label">Шаг 1 из 4</span>
-                <div class="seg-group" role="group" aria-label="View mode">
-                  <button class="seg-btn active" type="button" data-hero-mode="3d">3D</button>
-                  <button class="seg-btn" type="button" data-hero-mode="2d">2D</button>
-                </div>
+              <span class="demo-meta" id="hero-step-label"></span>
+              <div class="seg-group" role="group" aria-label="View mode">
+                <button class="seg-btn active" type="button" data-hero-mode="3d">3D</button>
+                <button class="seg-btn" type="button" data-hero-mode="2d">2D</button>
               </div>
             </div>
             <div class="canvas-well" id="hero-viewport">
-              <span class="vp-hint" data-i18n="hero.hint">Мышь — вращение 3D</span>
+              <span class="vp-hint" data-i18n="hero.hint"></span>
             </div>
             <div class="instrument-bar">
-              <span class="hero-step-caption" id="hero-step-caption">Объекты разной высоты размещаются в границах без наложений</span>
+              <span class="hero-step-caption" id="hero-step-caption"></span>
               <div class="step-controls" role="group" aria-label="Demo steps">
                 <button class="step-btn active" type="button" data-step="0">1</button>
                 <button class="step-btn" type="button" data-step="1">2</button>
                 <button class="step-btn" type="button" data-step="2">3</button>
                 <button class="step-btn" type="button" data-step="3">4</button>
-                <button class="step-btn step-btn-play" type="button" id="hero-toggle-play">Пауза</button>
+                <button class="step-btn step-btn-play" type="button" id="hero-toggle-play"></button>
               </div>
             </div>
           </div>
@@ -85,94 +76,307 @@
           <div class="code-pane">
             <div class="demo-bar">
               <span class="demo-title mono">scene.yaml</span>
-              <span class="demo-meta" id="hero-yaml-badge">Без пересечений</span>
+              <span class="demo-meta" id="hero-yaml-badge"></span>
             </div>
             <pre class="code-body" id="hero-yaml-code"></pre>
           </div>
         </div>
+        <p class="demo-note" data-i18n="hero.demoNote"></p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 data-i18n="feat.title">Возможности</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
-                <path d="M12 12l8-4.5"/>
-                <path d="M12 12v9"/>
-                <path d="M12 12L4 7.5"/>
-              </svg>
+        <h2 data-i18n="diff.title"></h2>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                  <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                  <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+                </svg>
+              </div>
+              <h3 data-i18n="diff.1.t"></h3>
             </div>
-            <h3 data-i18n="feat.1.t">2D, 3D и готовые слоты</h3>
-            <p data-i18n="feat.1.d">Свободная раскладка на плоскости, в 3D-объёме, по фиксированным местам или их комбинация — с боксами, воксельными формами и поворотами.</p>
+            <p data-i18n-html="diff.1.d"></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>
+                </svg>
+              </div>
+              <h3 data-i18n="diff.2.t"></h3>
+            </div>
+            <p data-i18n-html="diff.2.d"></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                  <path d="M12 12l8-4.5"/>
+                  <path d="M12 12v9"/>
+                  <path d="M12 12L4 7.5"/>
+                </svg>
+              </div>
+              <h3 data-i18n="diff.3.t"></h3>
+            </div>
+            <p data-i18n-html="diff.3.d"></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="7" x2="14" y2="7"/>
+                  <circle cx="17" cy="7" r="2.2"/>
+                  <line x1="4" y1="12" x2="8" y2="12"/>
+                  <circle cx="11" cy="12" r="2.2"/>
+                  <line x1="14" y1="12" x2="20" y2="12"/>
+                  <line x1="4" y1="17" x2="16" y2="17"/>
+                  <circle cx="18.5" cy="17" r="2.2"/>
+                </svg>
+              </div>
+              <h3 data-i18n="diff.4.t"></h3>
+            </div>
+            <p data-i18n-html="diff.4.d"></p>
+          </article>
+        </div>
+
+        <div class="custom-rule-box">
+          <div class="custom-rule-copy">
+            <h3 data-i18n="diff.code.t"></h3>
+            <p data-i18n-html="diff.code.d"></p>
+          </div>
+          <pre class="snippet"><code><span class="tok-comment" data-i18n="diff.code.comment"></span>
+type NearWall struct{}
+
+func (NearWall) Evaluate(e *entity.Entity, _ *rules.RuleContext) float64 {
+	return max(0, float64(e.State.Anchor.Y))
+}
+func (NearWall) IsUnary() bool { return true } <span class="tok-comment" data-i18n="diff.code.unary"></span>
+
+b.AddSoftRule(NearWall{}, 0.5)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="speed">
+      <div class="container">
+        <h2 data-i18n="bench.title"></h2>
+        <p class="section-desc" data-i18n-html="bench.desc"></p>
+
+        <div class="bench-charts">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="bench.chart1.title"></h3>
+              <p class="chart-sub" data-i18n="bench.chart1.sub"></p>
+            </div>
+            <div class="chart-meta-row">
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-swatch is-ours"></span><span data-i18n="bench.legend.ours"></span></span>
+                <span class="chart-legend-item"><span class="chart-swatch is-cpsat"></span><span data-i18n="bench.legend.cpsat"></span></span>
+              </div>
+              <span class="chart-col-hdr" data-i18n="bench.chart1.ratio"></span>
+            </div>
+            <div class="chart-body">
+              <div class="chart-grid-lines" aria-hidden="true">
+                <span></span>
+                <div class="chart-grid-inner">
+                  <span class="chart-grid-line" style="left: 0%"></span>
+                  <span class="chart-grid-line" style="left: 19.6%"></span>
+                  <span class="chart-grid-line" style="left: 39.3%"></span>
+                  <span class="chart-grid-line" style="left: 58.9%"></span>
+                  <span class="chart-grid-line is-cap" style="left: 82.0%"></span>
+                </div>
+                <span></span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-n">N = 16</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 23.6%"></span>
+                    <span class="chart-val is-ours" data-i18n="bench.v.16.ours"></span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 52.0%"></span>
+                    <span class="chart-val" data-i18n="bench.v.16.cpsat"></span>
+                  </div>
+                </div>
+                <span class="chart-metric is-speedup">28×</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-n">N = 32</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 29.8%"></span>
+                    <span class="chart-val is-ours" data-i18n="bench.v.32.ours"></span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 66.1%"></span>
+                    <span class="chart-val" data-i18n="bench.v.32.cpsat"></span>
+                  </div>
+                </div>
+                <span class="chart-metric is-speedup">71×</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-n">N = 64</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 37.9%"></span>
+                    <span class="chart-val is-ours" data-i18n="bench.v.64.ours"></span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 73.1%"></span>
+                    <span class="chart-val" data-i18n="bench.v.64.cpsat"></span>
+                  </div>
+                </div>
+                <span class="chart-metric is-speedup">62×</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-n">N = 128</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 43.7%"></span>
+                    <span class="chart-val is-ours" data-i18n="bench.v.128.ours"></span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 81.9%"></span>
+                    <span class="chart-val" data-i18n="bench.v.128.cpsat"></span>
+                  </div>
+                </div>
+                <span class="chart-metric is-speedup">87×</span>
+              </div>
+            </div>
+            <div class="chart-axis" aria-hidden="true">
+              <span></span>
+              <div class="chart-axis-inner">
+                <span class="chart-tick" style="left: 0%" data-i18n="bench.tick.1ms"></span>
+                <span class="chart-tick" style="left: 19.6%" data-i18n="bench.tick.10ms"></span>
+                <span class="chart-tick" style="left: 39.3%" data-i18n="bench.tick.100ms"></span>
+                <span class="chart-tick" style="left: 58.9%" data-i18n="bench.tick.1s"></span>
+                <span class="chart-tick is-cap" style="left: 82.0%" data-i18n="bench.tick.15s"></span>
+              </div>
+              <span></span>
+            </div>
           </div>
 
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="4" y1="7" x2="14" y2="7"/>
-                <circle cx="17" cy="7" r="2.2"/>
-                <line x1="4" y1="12" x2="8" y2="12"/>
-                <circle cx="11" cy="12" r="2.2"/>
-                <line x1="14" y1="12" x2="20" y2="12"/>
-                <line x1="4" y1="17" x2="16" y2="17"/>
-                <circle cx="18.5" cy="17" r="2.2"/>
-              </svg>
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="bench.chart2.title"></h3>
+              <p class="chart-sub" data-i18n="bench.chart2.sub"></p>
             </div>
-            <h3 data-i18n="feat.2.t">Готовые правила для типовых задач</h3>
-            <p data-i18n="feat.2.d">Запрет пересечений, зазоры, границы и запретные зоны, направление фасада, расстояния между парами и лимиты по зонам.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 3 3 8 12 13 21 8 12 3"/>
-                <polyline points="3 12.5 12 17.5 21 12.5"/>
-                <polyline points="3 17 12 22 21 17"/>
-              </svg>
+            <div class="chart-meta-row">
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-swatch is-ours"></span><span data-i18n="bench.legend.oursShort"></span></span>
+                <span class="chart-legend-item"><span class="chart-swatch is-cpsat"></span><span data-i18n="bench.legend.cpsat15"></span></span>
+              </div>
+              <span class="chart-col-hdr" data-i18n="bench.chart2.gap"></span>
             </div>
-            <h3 data-i18n="feat.3.t">Жёсткие и мягкие ограничения</h3>
-            <p><span data-i18n="feat.3.d">Любое правило можно сделать обязательным (</span><code>Hard</code><span data-i18n="feat.3.d2">) или желательным (</span><code>Soft</code><span data-i18n="feat.3.d3">) с нужным весом, чтобы находить компромиссы в реальных задачах.</span></p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="8 8 3.5 12 8 16"/>
-                <polyline points="16 8 20.5 12 16 16"/>
-                <line x1="14" y1="5" x2="10" y2="19"/>
-              </svg>
+            <div class="chart-body">
+              <div class="chart-row chart-row-qual">
+                <span class="chart-n">N = 16</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 74.0%"></span>
+                    <span class="chart-val is-ours">406</span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 56.1%"></span>
+                    <span class="chart-val">308</span>
+                  </div>
+                </div>
+                <span class="chart-metric">+32%</span>
+              </div>
+              <div class="chart-row chart-row-qual">
+                <span class="chart-n">N = 32</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 74.0%"></span>
+                    <span class="chart-val is-ours">1&#8239;064</span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 47.6%"></span>
+                    <span class="chart-val">684</span>
+                  </div>
+                </div>
+                <span class="chart-metric">+56%</span>
+              </div>
+              <div class="chart-row chart-row-qual">
+                <span class="chart-n">N = 64</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 74.0%"></span>
+                    <span class="chart-val is-ours">2&#8239;656</span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 58.6%"></span>
+                    <span class="chart-val">2&#8239;102</span>
+                  </div>
+                </div>
+                <span class="chart-metric">+26%</span>
+              </div>
+              <div class="chart-row chart-row-qual">
+                <span class="chart-n">N = 128</span>
+                <div class="chart-track">
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-ours" style="--w: 74.0%"></span>
+                    <span class="chart-val is-ours">7&#8239;240</span>
+                  </div>
+                  <div class="chart-bar-line">
+                    <span class="chart-bar is-cpsat" style="--w: 73.0%"></span>
+                    <span class="chart-val">7&#8239;146</span>
+                  </div>
+                </div>
+                <span class="chart-metric is-close" data-i18n="bench.gap.128"></span>
+              </div>
             </div>
-            <h3 data-i18n="feat.4.t">Свои правила на Go</h3>
-            <p><span data-i18n="feat.4.d">Не хватает встроенного набора — опишите своё правило одним методом</span> <code>Evaluate</code> <span data-i18n="feat.4.d2">и подключите наравне с остальными.</span></p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>
-              </svg>
-            </div>
-            <h3 data-i18n="feat.5.t">Отклик за миллисекунды</h3>
-            <p data-i18n="feat.5.d">Типовые сцены решаются за десятки миллисекунд — подходит и для бэкенда, и для интерактивных редакторов с пересчётом на лету.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon-wrap">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-              </svg>
-            </div>
-            <h3 data-i18n="feat.6.t">Go-библиотека и WebAssembly</h3>
-            <p data-i18n="feat.6.d">Подключается напрямую в Go-проекты или собирается в WebAssembly для работы в браузере, как в Playground.</p>
+            <p class="chart-foot" data-i18n="bench.chart2.foot"></p>
           </div>
         </div>
+
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th data-i18n="bench.col.n"></th>
+                <th data-i18n="bench.col.ours"></th>
+                <th data-i18n="bench.col.l1"></th>
+                <th data-i18n="bench.col.cpsat"></th>
+                <th data-i18n="bench.col.speedup"></th>
+                <th data-i18n="bench.col.best"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>16</td><td class="hl">16</td><td>406</td><td>446</td><td>28×</td><td>308</td></tr>
+              <tr><td>32</td><td class="hl">33</td><td>1&#8239;064</td><td>2&#8239;330</td><td>71×</td><td>684</td></tr>
+              <tr><td>64</td><td class="hl">85</td><td>2&#8239;656</td><td>5&#8239;310</td><td>62×</td><td>2&#8239;102</td></tr>
+              <tr><td>128</td><td class="hl">169</td><td>7&#8239;240</td><td>14&#8239;770</td><td>87×</td><td>7&#8239;146</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" data-i18n-html="bench.note"></p>
+        <p class="bench-env" data-i18n="bench.env"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-i18n="limits.title"></h2>
+        <ul class="plain-list">
+          <li data-i18n-html="limits.1"></li>
+          <li data-i18n-html="limits.2"></li>
+          <li data-i18n-html="limits.3"></li>
+          <li data-i18n-html="limits.4"></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -181,16 +385,16 @@
     <div class="container footer-inner">
       <span>arrangio · Apache-2.0</span>
       <div class="footer-links">
-        <a href="playground.html" data-i18n="nav.playground">Playground</a>
-        <a href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+        <a href="playground.html" data-i18n="nav.playground"></a>
+        <a href="https://github.com/arrangio/core" target="_blank" rel="noreferrer" data-i18n="nav.github"></a>
         <a href="https://pkg.go.dev/github.com/arrangio/core" target="_blank" rel="noreferrer">pkg.go.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="i18n.js?v=2"></script>
-  <script src="viewport3d.js?v=2"></script>
-  <script src="hero-demo.js?v=2"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="viewport3d.js?v=3"></script>
+  <script src="hero-demo.js?v=3"></script>
   <script>
     (() => {
       const copyBtn = document.getElementById("copy-install-btn");
